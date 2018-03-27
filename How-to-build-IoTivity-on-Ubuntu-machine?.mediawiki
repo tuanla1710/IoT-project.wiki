@@ -8,10 +8,6 @@ IoTivity projects are built with Scons. Scons is a cross-platform build tool,
 it's quite similar to 'make'. 'SConstruct' is the entrance of scons build, it's
 equivalent to 'Makefile' to 'make'.
 
-This document only a brief reference. Detail about how to write scons script,
-please refer to:
-	http://www.scons.org/doc/production/HTML/scons-user.html#
-
 == Background: How to control source code compiling ==
 
 Environment is a base conception of Scons. An environment is a collection of
@@ -39,10 +35,15 @@ cc -o H hello.o
 In above example, 'CFLAGS' is changed. Following list the frequently used keys:
 
 CFLAGS: General options that are passed to the C compiler
+
 CCFLAGS: General options that are passed to the C & C++ compiler
+
 CXXFLAGS: General options that are passed to the C++ compiler
+
 CPPPATH: The directories that the preprocessor will search for include headers.
+
 CPPDEFINES: Platform independent specification of C preprocessor definitions.
+
 
 Note: CPPPATH and CPPDEFINES is common for all compiler. But others are
 compiler specific, when change the key value, it may required to specify the
@@ -51,7 +52,9 @@ target platform(actually the compiler).
 e.g.
 	env.AppendUnique(CPPPATH = ['.', 'include'])
 	env.AppendUnique(CPPDEFINES = ['NDEBUG', 'VER_TEST'])
+
 Above two lines are fine for all target platform. but below line:
+
 	env.AppenUnique(CXXFLAGS = ['-g'])
 is only fine for gcc compiler, as '-g' is a gcc flag, other compiler may don't
 understand it. so it may should be:
@@ -60,15 +63,15 @@ understand it. so it may should be:
 
 Still take the hello.c as example. Assume hello.h is in ./include/ directory,
 
-#include "hello.h"
-int main(int argc, char** argv)
-{
-#ifdef LANG_FR
-    printf("Bonjour\n");
-#else
-	printf("Hello\n");
-#endif
-}
+ #include "hello.h"
+ int main(int argc, char** argv)
+ {
+ #ifdef LANG_FR
+     printf("Bonjour\n");
+ #else
+ 	printf("Hello\n");
+ #endif
+ }
 
 The Scons configure file should as following:
 	env = Environment()
@@ -78,8 +81,8 @@ The Scons configure file should as following:
 	env.Program('H', 'hello.c')
 
 When run Scons, following will be executed:
-cc -o hello.o -c -g -Iinclude -DLANG_FR hello.c
-cc -o H hello.o
+ cc -o hello.o -c -g -Iinclude -DLANG_FR hello.c
+ cc -o H hello.o
 
 === Get extra information ===
 
@@ -111,19 +114,21 @@ or
 
 XXX is the information name, below are the extra information added by IoTivity
 common scripts:
+
 BUILD_DIR: the path of the build directory, all output are in this directory
 SRC_DIR: the path of the top directory of the source code
 RELEASE: build type, boolean. True - release build, False - debug build
-TARGET_OS: the name of the target OS. The possible value depends on the host
-	platform. Bellow is the list of host and possible target OS. (darwin means
-	MAC OSX)
+TARGET_OS: the name of the target OS. The possible value depends on the host platform. Bellow is the list of host and possible target OS. (darwin means MAC OSX)
+
 		linux: linux / android / arduino / tizen (means on Linux, you can build the
 			project for Linux/Android/Arduino/Tizen)
 		windows: windows / winrt / android / arduino
 		darwin: darwin / ios / android / arduino
 
 TARGET_ARCH: the target CPU arch. Its possible value depends on the target OS.
+
 	Bellow list the target OS and allowed CPU architecture.
+
 		linux: x86 / x86_64 / arm / arm64 (means if the target OS is Linux, the CPU
 			arch can be x86/x86_64/arm/arm64)
 		android: x86 / x86_64 / armeabi / armeabi-v7a / armeabi-v7a-hard / arm64-v8a
@@ -140,8 +145,9 @@ For convenience, in the common scripts, some extra functions are added.
 PrintTargets(): print all target names in the help information.
 AppendTarget(name, target = None): add a target name into targets list, when use
 	PrintTargets, the target name will be print
-# @param name - the name of the target(s)(user defined name)
-# @param target - Final binary, file(s) etc generated after build.
+
+ # @param name - the name of the target(s)(user defined name)
+ # @param target - Final binary, file(s) etc generated after build.
 
 InstallTarget(files, name): it takes the same action as AppendTarget, besides,
 	it installs the 'files' to BUILD_DIR.
@@ -165,28 +171,28 @@ Functions for external library management:
 PrepareLib(libname, lib = None, path = None, script = None): Check whether a
 library exists, if not, notify user to install it or try to download the source
 code and build it
-# @param libname - the name of the library try to prepare
-# @param lib - the lib(.so, .a etc) to check (a library may include more then
-#      one lib, e.g. boost, includes boost_thread, boost_system ...
-# @param path - the path of the library building script, if it's not set,
-#			by default, it's <src_dir>/extlibs/<libname>/
-# @param script - the building script, by default, it's 'SConscript'
+ # @param libname - the name of the library try to prepare
+ # @param lib - the lib(.so, .a etc) to check (a library may include more then
+ #      one lib, e.g. boost, includes boost_thread, boost_system ...
+ # @param path - the path of the library building script, if it's not set,
+ #			by default, it's <src_dir>/extlibs/<libname>/
+ # @param script - the building script, by default, it's 'SConscript'
 
 Download(target, url): Download source code from URL 'url' and save as 'target'.
-# @param target - the name of the source code package to be saved as
-# @param url - the URL from which to download the source code
+ # @param target - the name of the source code package to be saved as
+ # @param url - the URL from which to download the source code
 
 Configure(cwd, cmd): Run configure command(such as: bootstrap, configure etc.
 usually it's done before build a library)
-# @param cwd - the work directory, full path or relative path to the directory
+ # @param cwd - the work directory, full path or relative path to the directory
 		where the library build script in
-# @param cmd - the command to run, can be a script or system command
+ # @param cmd - the command to run, can be a script or system command
 
 Install_head_file(file): Install header file(s) to <src_dir>/deps/<target_os>/include
-# @param file - the head file(s) to install
+ # @param file - the head file(s) to install
 
 Install_lib(lib): Install library binaries to <src_dir>/deps/<target_os>/lib/<arch>
-# @param lib - the library binary(.so, .a etc) to install
+ # @param lib - the library binary(.so, .a etc) to install
 
 ==== Scripts Hierarchy ====
 
@@ -209,20 +215,20 @@ to organise the scripts.
 As above project hierarchy, in 'SConstruct' file in the 'prj' directory, there
 should include some lines like these:
 
-#Please change this part according to the organisation of your projects.
-#Note: To make the output is in build_dir, the path of the scripts should
-#be relevant to build_dir
-SConscript(build_dir + 'prj_1/SConscript')
-SConscript(build_dir + 'prj_2/SConscript')
-... ...
-SConscript(build_dir + 'prj_n/SConscript')
+ #Please change this part according to the organisation of your projects.
+ #Note: To make the output is in build_dir, the path of the scripts should
+ #be relevant to build_dir
+ SConscript(build_dir + 'prj_1/SConscript')
+ SConscript(build_dir + 'prj_2/SConscript')
+ ... ...
+ SConscript(build_dir + 'prj_n/SConscript')
 
 
 It's the same, in the 'prj_1/SConscript', there should include lines like
 these:
-SConscript('sub_prj_11/SConscript')
-... ...
-SConscript('sub_prj_1n/SConscript')
+ SConscript('sub_prj_11/SConscript')
+ ... ...
+ SConscript('sub_prj_1n/SConscript')
 
 The path is relevant to 'prj_1/SConscript'. You can also use the full path
 (build_dir + 'prj_1/sub_prj_1x/SConscript'), but it's not recommended.
