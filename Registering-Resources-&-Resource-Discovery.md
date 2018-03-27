@@ -17,7 +17,7 @@ which uniquely identifies the resource's location (IP address, port, and path).
 
 Sequence Diagram outlines the operations performed in the stack when a resource is registered.
 
-https://wiki.iotivity.org/_media/seq_register_resource.png![Sequence diagram](https://wiki.iotivity.org/_media/seq_register_resource.png)
+https://wiki.iotivity.org/_media/seq_register_resource.png![Sequence diagram]
 
 
  
