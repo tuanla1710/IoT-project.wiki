@@ -15,9 +15,18 @@ For example, given a service running on port 5683 on a device at IP address 192.
   oc://192.168.1.1:5683/light/1
 which uniquely identifies the resource's location (IP address, port, and path).
 
+- Sequence Diagram
+
 Sequence Diagram outlines the operations performed in the stack when a resource is registered.
 
 ![](https://wiki.iotivity.org/_media/seq_register_resource.png)
 
+2. C SDK ? 
 
- 
+Here are the relevant C API functions:
+  From iotivity/resource/csdk/stack/include/ocstack.h:
+
+ - OCCreateResource (server) - creates a resource.
+ - OCDoResponse (server) - Sends a response to a request.
+ - OCDoResource (client) - Discovers or performs requests on a resource specified by a URI.
+
