@@ -11,5 +11,13 @@ Registering a resource requires two basic items: URI path (how to reach the reso
 * The URI path should be rooted (in other words, starting with a slash). 
 * The stack will construct the fully qualified URI by adding the URI authority to the provided URI path.
 
+For example, given a service running on port 5683 on a device at IP address 192.168.1.1, if a resource is registered with a URI path “/light/1”, the resulting fully qualified URI is
+  oc://192.168.1.1:5683/light/1
+which uniquely identifies the resource's location (IP address, port, and path).
+
+Sequence Diagram outlines the operations performed in the stack when a resource is registered.
+
+https://wiki.iotivity.org/_media/seq_register_resource.png![Sequence diagram](https://wiki.iotivity.org/_media/seq_register_resource.png)
+
 
  
